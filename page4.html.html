@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YAY ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#ffeaf4,#fff5fa,#ffe4ee);
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.card{
+
+width:380px;
+
+background:white;
+
+padding:35px;
+
+border-radius:30px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+text-align:center;
+
+z-index:2;
+
+}
+
+h1{
+
+font-size:55px;
+
+color:#d84f89;
+
+margin-bottom:25px;
+
+}
+
+.info{
+
+background:#fffafc;
+
+border:2px solid #ffd9e6;
+
+border-radius:22px;
+
+padding:20px;
+
+text-align:left;
+
+margin-bottom:30px;
+
+}
+
+.row{
+
+display:flex;
+
+align-items:center;
+
+font-size:24px;
+
+margin:18px 0;
+
+}
+
+.icon{
+
+width:45px;
+
+font-size:28px;
+
+}
+
+#date,#time,#food{
+
+font-weight:500;
+
+color:#333;
+
+}
+
+.message{
+
+font-size:33px;
+
+color:#d84f89;
+
+line-height:1.5;
+
+}
+
+/* Confetti */
+
+.confetti{
+
+position:absolute;
+
+width:10px;
+
+height:18px;
+
+top:-30px;
+
+animation:fall linear forwards;
+
+opacity:.9;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-50px) rotate(0deg);
+
+}
+
+100%{
+
+transform:translateY(120vh) rotate(720deg);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>
+
+YAY!! 💕
+
+</h1>
+
+<div class="info">
+
+<div class="row">
+
+<div class="icon">📅</div>
+
+<div id="date"></div>
+
+</div>
+
+<div class="row">
+
+<div class="icon">⏰</div>
+
+<div id="time"></div>
+
+</div>
+
+<div class="row">
+
+<div class="icon">🍽️</div>
+
+<div id="food"></div>
+
+</div>
+
+</div>
+
+<div class="message">
+
+I can't wait to see you! 🌷✨
+
+</div>
+
+</div>
+
+<script>
+// Show selected Date, Time & Food
+
+let selectedDate = localStorage.getItem("date");
+let selectedTime = localStorage.getItem("time");
+let selectedFood = localStorage.getItem("food");
+
+document.getElementById("date").innerHTML =
+selectedDate ? selectedDate : "No Date Selected";
+
+document.getElementById("time").innerHTML =
+selectedTime ? selectedTime : "No Time Selected";
+
+document.getElementById("food").innerHTML =
+selectedFood ? selectedFood : "No Food Selected";
+
+
+// 🎉 Confetti Animation
+
+const colors = [
+"#ff4d94",
+"#ff80bf",
+"#ffd166",
+"#7bdff2",
+"#b2f7ef",
+"#cdb4db",
+"#90ee90"
+];
+
+function createConfetti(){
+
+const confetti = document.createElement("div");
+
+confetti.classList.add("confetti");
+
+confetti.style.left = Math.random()*100 + "vw";
+
+confetti.style.background =
+colors[Math.floor(Math.random()*colors.length)];
+
+confetti.style.animationDuration =
+(Math.random()*3+2)+"s";
+
+confetti.style.transform =
+"rotate("+Math.random()*360+"deg)";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+
+confetti.remove();
+
+},5000);
+
+}
+
+// Launch Party Popper 🎉
+
+for(let i=0;i<180;i++){
+
+setTimeout(createConfetti,i*25);
+
+}
+
+</script>
+
+</body>
+</html>

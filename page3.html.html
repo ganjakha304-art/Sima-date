@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Choice ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+
+}
+
+body{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+background:linear-gradient(135deg,#ffeaf4,#fff6fa,#ffe4ee);
+
+}
+
+.card{
+
+width:380px;
+
+background:#fff;
+
+padding:28px;
+
+border-radius:28px;
+
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#d63384;
+
+margin-bottom:25px;
+
+font-size:30px;
+
+}
+
+.foods{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:12px;
+
+margin-bottom:25px;
+
+}
+
+.food{
+
+padding:14px;
+
+border:2px solid #ffd4e2;
+
+border-radius:18px;
+
+text-align:center;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:.3s;
+
+background:white;
+
+}
+
+.food.active{
+
+background:#ff4d94;
+
+color:white;
+
+}
+
+button{
+
+width:100%;
+
+padding:17px;
+
+font-size:22px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4d94;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.03);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>
+
+What are we feeling? 🍽️💕
+
+</h1>
+
+<div class="foods">
+
+<div class="food">🍕 Pizza</div>
+
+<div class="food">🍔 Burger</div>
+
+<div class="food">🍛 Biriyani</div>
+
+<div class="food">🍝 Pasta</div>
+
+<div class="food">🌮 Tacos</div>
+
+<div class="food">🍗 Fried Chicken</div>
+
+<div class="food">🍟 French Fries</div>
+
+<div class="food">🌯 Shawarma</div>
+
+<div class="food">🍣 Sushi</div>
+
+<div class="food">🍦 Ice Cream</div>
+
+</div>
+
+<button onclick="goNext()">
+
+Next ❤️
+
+</button>
+
+</div>
+
+<script>
+
+let selectedFood="";
+
+document.querySelectorAll(".food").forEach(food=>{
+
+food.onclick=function(){
+
+document.querySelectorAll(".food").forEach(x=>x.classList.remove("active"));
+
+this.classList.add("active");
+
+selectedFood=this.innerText;
+
+}
+
+});
+
+function goNext(){
+
+if(selectedFood==""){
+
+alert("Please choose your favorite food ❤️");
+
+return;
+
+}
+
+localStorage.setItem("food",selectedFood);
+
+window.location.href="page4.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

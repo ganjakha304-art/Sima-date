@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sima ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#ffeef5;
+}
+.card{
+    width:350px;
+    background:#fff;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+h1{
+    color:#e91e63;
+    font-size:38px;
+    line-height:1.3;
+}
+.btns{
+    margin-top:35px;
+    position:relative;
+    height:80px;
+}
+button{
+    border:none;
+    cursor:pointer;
+    font-size:24px;
+    border-radius:50px;
+    transition:.3s;
+}
+#yes{
+    background:#e91e63;
+    color:#fff;
+    padding:18px 70px;
+}
+#no{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#fff;
+    position:absolute;
+    right:0;
+    top:-5px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>🌸 Sima,<br>Will you go on a date with me? 🌸</h1>
+
+<div class="btns">
+<button id="yes">YES ❤️</button>
+<button id="no">NO 🥺</button>
+</div>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*250-100;
+    const y=Math.random()*120-60;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+document.getElementById("yes").onclick=()=>{
+    alert("Yay! ❤️");
+};
+</script>
+
+</body>
+</html>

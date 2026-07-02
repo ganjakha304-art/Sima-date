@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Choose Date ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ffeaf4,#fff6fa,#ffe4ee);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+}
+
+.card{
+
+width:370px;
+background:#fff;
+border-radius:28px;
+padding:28px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+}
+
+h1{
+
+text-align:center;
+color:#c94f7c;
+font-size:33px;
+line-height:1.3;
+margin-bottom:25px;
+
+}
+
+label{
+
+font-size:18px;
+font-weight:500;
+display:block;
+margin-bottom:10px;
+
+}
+
+input[type=date]{
+
+width:100%;
+padding:15px;
+
+border:2px solid #ffd3e2;
+
+border-radius:15px;
+
+font-size:18px;
+
+outline:none;
+
+margin-bottom:30px;
+
+}
+
+.time-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:12px;
+
+margin-bottom:30px;
+
+}
+
+.time{
+
+padding:14px;
+
+border-radius:30px;
+
+border:2px solid #ffd4e2;
+
+background:white;
+
+font-size:17px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.time:hover{
+
+background:#ff5f9e;
+color:white;
+
+}
+
+.time.active{
+
+background:#ff4d94;
+color:white;
+
+}
+
+button{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4d94;
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.03);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>
+
+So... when are you<br>free? 📅🐾
+
+</h1>
+
+<label>Pick a day</label>
+
+<input type="date" id="date">
+
+<label>What time?</label>
+
+<div class="time-grid">
+
+<div class="time">12:00 PM</div>
+<div class="time">1:00 PM</div>
+
+<div class="time">2:00 PM</div>
+<div class="time">3:00 PM</div>
+
+<div class="time">4:00 PM</div>
+<div class="time">5:00 PM</div>
+
+<div class="time">6:00 PM</div>
+<div class="time">6:30 PM</div>
+
+<div class="time">7:00 PM</div>
+<div class="time">7:30 PM</div>
+
+<div class="time">8:00 PM</div>
+<div class="time">8:30 PM</div>
+
+</div>
+
+<button onclick="nextPage()">
+
+Set the Date ❤️
+
+</button>
+
+</div>
+
+<script>
+
+let selectedTime="";
+
+document.querySelectorAll(".time").forEach(btn=>{
+
+btn.onclick=function(){
+
+document.querySelectorAll(".time").forEach(x=>x.classList.remove("active"));
+
+this.classList.add("active");
+
+selectedTime=this.innerText;
+
+}
+
+});
+
+function nextPage(){
+
+let date=document.getElementById("date").value;
+
+if(date==""||selectedTime==""){
+
+alert("Please choose a date and time ❤️");
+
+return;
+
+}
+
+localStorage.setItem("date",date);
+
+localStorage.setItem("time",selectedTime);
+
+window.location.href="page3.html";
+
+}
+
+</script>
+
+</body>
+</html>
